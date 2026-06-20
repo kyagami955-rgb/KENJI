@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KENJI | Premium Automotive Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #000000; color: #ffffff; }
+        @keyframes logo-glow {
+            0% { text-shadow: 0 0 15px rgba(255, 0, 0, 0.8); }
+            20% { text-shadow: 0 0 15px rgba(255, 255, 0, 0.8); }
+            40% { text-shadow: 0 0 15px rgba(0, 255, 0, 0.8); }
+            60% { text-shadow: 0 0 15px rgba(0, 255, 255, 0.8); }
+            80% { text-shadow: 0 0 15px rgba(0, 0, 255, 0.8); }
+            100% { text-shadow: 0 0 15px rgba(255, 0, 0, 0.8); }
+        }
+        .navbar-brand { font-weight: 800; letter-spacing: 2px; animation: logo-glow 8s linear infinite; }
+        .card-img-top { height: 200px; object-fit: cover; }
+        .hero-section { background: #0a0a0a; color: white; padding: 60px 0; }
+
+        /* Card Hover Effects & Dark Theme */
+        @keyframes edge-glow {
+            0% { border-color: #ff0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.8); }
+            20% { border-color: #ffff00; box-shadow: 0 0 20px rgba(255, 255, 0, 0.8); }
+            40% { border-color: #00ff00; box-shadow: 0 0 20px rgba(0, 255, 0, 0.8); }
+            60% { border-color: #00ffff; box-shadow: 0 0 20px rgba(0, 255, 255, 0.8); }
+            80% { border-color: #0000ff; box-shadow: 0 0 20px rgba(0, 0, 255, 0.8); }
+            100% { border-color: #ff0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.8); }
+        }
+
+        .card {
+            background-color: #111111;
+            border: 2px solid #ffffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: edge-glow 8s linear infinite;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.4) !important;
+            filter: brightness(1.2);
+            animation-duration: 3s; /* Speed up glow on hover */
+        }
+        .card-title { color: #ffc107; font-weight: 700; margin-bottom: 0.5rem; }
+        .card-text { color: #cccccc; }
+        .text-muted { color: #888888 !important; }
+        h2 { color: #ffffff; font-weight: 700; }
+
+        /* Enhanced Carousel Styling */
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+        .carousel-caption { bottom: 20%; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+        /* Modern Home Product Cards */
+        .home-product-card {
+            background: #ffffff;
+            border-radius: 15px;
+            border: none;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .home-product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .home-product-card .card-body { color: #333333; padding: 1.25rem; }
+        .home-product-card .card-title { color: #212529; font-size: 1rem; }
+        .btn-buy { background-color: #28a745; color: white; border: none; font-weight: 600; padding: 12px; transition: background 0.3s; }
+        .btn-buy:hover { background-color: #218838; color: white; }
+
+        /* Custom Search Box Focus to match your glowing theme */
+        #search-input:focus {
+            animation: edge-glow 4s linear infinite;
+            box-shadow: none;
+            background-color: #1a1a1a !important;
+        }
+
+        /* Custom styling for input fields in the Login Modal */
+        #loginModal .modal-content {
+            background-color: #1a1a1a !important; /* Replaces the white container with black */
+            color: #ffffff !important;            /* Turns the main text and headers white */
+        }
+
+        #loginModal .btn-close {
+            filter: invert(1) !important;         /* Makes the close 'X' button visible on black */
+        }
+
+        #loginModal .form-control {
+            background-color: #1a1a1a; /* Dark background */
+            color: #ffffff; /* White text */
+            border: 1px solid #444444; /* Subtle dark border */
+        }
+
+        #loginModal .form-control:focus {
+            animation: edge-glow 3s linear infinite; /* Apply the glowing animation */
+            box-shadow: none; /* Remove default Bootstrap shadow */
+            border-color: transparent; /* Let the animation handle the border color */
+            background-color: #1a1a1a !important;   /* Keeps background dark while typing */
+            color: #ffffff !important;              /* Keeps text white while typing */
+        }
+            /* Fix: modal background and text color */
+        #registerModal .modal-content {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+            /* Fix: close button visible on dark background */
+        #registerModal .btn-close {
+            filter: invert(1);
+        }
+            /* Your original code - unchanged */
+        #registerModal .form-control {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            border: 1px solid #444444;
+        }
+        #registerModal .form-control:focus {
+            animation: edge-glow 4s linear infinite;
+            box-shadow: none;
+            border-color: transparent;
+        }
+        /* Custom Sign-Up Input Focus to match the glowing theme */
+        .signup-form input:focus {
+            animation: edge-glow 4s linear infinite;
+            box-shadow: none;
+            outline: none;
+            background-color: #1a1a1a !important;
+            color: #ffffff !important;
+            border: 2px solid transparent;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Premium Sticky Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand text-warning" href="#">KENJI CARS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" id="nav-home" href="javascript:void(0)" onclick="showPage('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-showroom" href="javascript:void(0)" onclick="showPage('showroom')">Showroom and descriptions</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <select class="form-select form-select-sm bg-dark text-warning border-warning me-2" style="width: auto;" onchange="changeCurrency(this.value)">
+                        <option value="KSH">KSH</option>
+                        <option value="USD">USD</option>
+                    </select>
+                    <div id="auth-status">
+                        <button class="btn btn-outline-warning me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Sign In</button>
+                        <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#registerModal">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page View (Minimalist) -->
+    <div id="home-page" class="container text-center py-5">
+        <div class="mb-5">
+            <h1 class="display-1 fw-bold text-warning mt-5" style="letter-spacing: 10px;">KENJI CARS</h1>
+            <p class="lead text-muted fs-4">Welcome to the pinnacle of luxury performance.</p>
+        </div>
+
+        <!-- Home Carousel -->
+        <div id="homeCarousel" class="carousel slide shadow-lg rounded overflow-hidden mb-5" data-bs-ride="carousel" data-bs-interval="2500">
+            <div class="carousel-indicators" id="home-carousel-indicators"></div>
+            <div class="carousel-inner" id="home-carousel-content">
+                <!-- Slides injected via JS -->
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- Home Product Grid -->
+        <div class="text-start mb-4">
+            <h2 class="display-6 fw-bold">Featured Collection</h2>
+            <p class="text-muted">Direct access to our most exclusive inventory.</p>
+        </div>
+        <div class="row g-4" id="home-product-grid">
+            <!-- Modern White Cards injected via JS -->
+        </div>
+    </div>
+
+    <!-- Showroom Page View -->
+    <div id="showroom-page" style="display: none;">
+        <!-- Premium Carousel Header moved to Showroom -->
+        <div id="carCarousel" class="carousel slide shadow-sm" data-bs-ride="carousel" data-bs-interval="2000">
+            <div class="carousel-indicators" id="carousel-indicators"></div>
+            <div class="carousel-inner" id="carousel-content">
+                <!-- Default Hero Slide -->
+                <div class="carousel-item active hero-section text-center">
+                    <h1 class="display-4 fw-bold mt-5">Elite Performance. Local Access.</h1>
+                    <p class="lead">The ultimate destination for premium automotive trading.</p>
+                </div>
+            </div>
+        </div>
+
+        <main class="container my-5">
+            <!-- Showroom Content Section -->
+            <section id="showroom" class="mb-5">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-end mb-5 border-bottom border-secondary pb-4">
+                    <div>
+                        <h2 class="display-5 fw-bold mb-1">Exotic Showroom</h2>
+                        <p class="text-muted mb-0">Handpicked elite performance vehicles for the discerning collector.</p>
+                    </div>
+                    <div class="mt-4 mt-md-0 w-100" style="max-width: 350px;">
+                        <label class="form-label small text-muted">Filter Inventory</label>
+                        <input type="text" class="form-control bg-dark text-white border-secondary" id="search-input" placeholder="Search brand, model, or year...">
+                    </div>
+                </div>
+
+                <div class="row g-4" id="car-container">
+                    <!-- Cars injected via JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signup-form">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="reg-username" class="form-control" autocomplete="off" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="reg-phone" class="form-control" autocomplete="off" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Gmail</label>
+                            <input type="email" id="reg-email" class="form-control" autocomplete="off" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="reg-password" class="form-control" autocomplete="off" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content text-dark">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sign In</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" id="login-username" class="form-control" autocomplete="off" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="login-password" class="form-control" autocomplete="off" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = "http://127.0.0.1:8000/api";
+
+        // Global Currency Logic
+        let currentCurrency = 'KS';
+        const USD_CONVERSION_RATE = 130; // 1 USD = 130 KS (Estimated)
+
+        function formatPrice(price) {
+            if (currentCurrency === 'USD') {
+                const converted = price / USD_CONVERSION_RATE;
+                return `$ ${converted.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+            }
+            return `KS ${price.toLocaleString()}`;
+        }
+
+        function changeCurrency(currency) {
+            currentCurrency = currency;
+            renderShowroom(allCars);
+            renderCarousel(allCars);
+            renderHomeContent(allCars);
+        }
+
+                // Sample data to ensure we have 20 cards for the layout demonstration
+        const placeholders = [
+            { brand: "BMW", model: "X6 M50i SUV", year: 2022, price: 18000000, description: "The definitive sports car with legendary performance.", image_url: "https://www.ccarprice.com/products/BMW_X6_M60i_2025.jpg" },
+            { brand: "Mercedes-Benz", model: "C200-W205 Facelift", year: 2019, price: 6000000, description: "A masterpiece of Italian engineering and hybrid power.", image_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnvapgtxcNOvz1RV8RnSp6POxp4g6FKsjxYHqM_6e7HVCkhEWdXDDGelU&s=10" },
+            { brand: "Subaru", model: "Forester - SK Series", year: 2019, price: 6000000, description: "Uncompromising V12 performance and aggressive styling.", image_url: "https://carimports.co.ke/thumb.php?img=39WGUvDauz0ansGMUk7sKfcYcfDFAusPKeEJvxyEodT8nm.jpg&w=2000" },
+            { brand: "Toyota", model: "Land Cruiser Prado", year: 2023, price: 9000000, description: "Pushing the boundaries of what a supercar can be.", image_url: "https://carduka.com/_next/image?url=https%3A%2F%2Fprodapi.ncbagroup.com%2Fcarduka-prod-images%2F4dfd1216-81cf-473d-a66a-f03d915a1999-whatsapp-image-2026-02-16-at-095425.jpeg&w=3840&q=75" },
+            { brand: "Toyota", model: "Fielder", year: 2019, price: 316000, description: "The ultimate open-top grand tourer experience.", image_url: "https://carsforsale.co.ke/wp-content/uploads/2025/10/IMG-20251006-WA0008-660x440.jpg" },
+            { brand: "Mazda", model: "Demio SkyActiv", year: 2023, price: 1550000, description: "The nimble city hatchback that sips fuel by the drop.", image_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxdUdhNrFpWKtXILBShfLn4aGqP5o9tVXYobysUpNhp2otn6mHcXTsL-8&s=10" },
+            { brand: "Toyota", model: "Vitz", year: 2022, price: 1600000, description: "Unrivaled luxury meets track-bred performance.", image_url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/2017_Toyota_Yaris_L_5-door%2C_front_right%2C_08-25-2024.jpg/330px-2017_Toyota_Yaris_L_5-door%2C_front_right%2C_08-25-2024.jpg" },
+            { brand: "Suzuki", model: "Swift", year: 2021, price: 2500000, description: "Motorsport technology brought to the open road.", image_url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg/330px-Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg" },
+            { brand: "Toyota", model: "Crown Crossover", year: 2023, price: 9800000, description: "The pinnacle of automotive serenity and craftsmanship.", image_url: "https://www.ccarprice.com/products/New_Toyota_Crown_2023.jpg" },
+            { brand: "Range", model: "Rover Sport", year: 2022, price: 27500000, description: "Exquisite luxury fused with effortless power.", image_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRexHaZkrIJbFOaGxsKH-dajGX63esfgJt-38DqwsEGvtecrZbWf3QcvnqJ&s=10" },
+            { brand: "Mercedes", model: "Benz E30", year: 2019, price: 14000000, description: "A singular vision of speed and elegance.", image_url: "https://cdn.ebizautos.media/used-2019-mercedes~benz-e~class-e3004maticamgline-12045-18169626-1-1024.jpg" },
+            { brand: "Isuzu", model: "D-Max(Double Cab)", year: 2026, price: 9800000, description: "A rolling sculpture handcrafted in Italy.", image_url: "https://automag.co.ke/wp-content/uploads/2025/08/images.jpeg" },
+            { brand: "Honda", model: "fit", year: 2022, price: 2000000, description: "The ultimate megacar designed for the track.", image_url: "https://carsforsale.co.ke/wp-content/uploads/2025/05/IMG-20250505-WA0051-scaled-e1747236834770.jpg" },
+            { brand: "Maserati", model: "MC20", year: 2022, price: 50000000, description: "Engine: 3.0L V6 Nettuno (Mid-mounted). Performance: 621 horsepower, 0 to 100 km/h in under 2.9 seconds.", image_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm-uSWOBeV0B2H96EXAUHvqzZ47NjfGx9Wr-DNcbeWYkFI2vBgy3LeYYs&s=10" },
+            { brand: "Jaguar", model: "F-Pace", year: 2023, price: 14300000, description: "The Jaguar F-Pace is a mid-size luxury performance SUV that blends the agile handling and styling of a Jaguar sports car with the practical everyday utility of a five-passenger crossover SUV.", image_url: "https://file.ajes.com/imgs/2AEXOS51ak4ECkpz8evvu7Z7Lew3KIjScJXhqwGA8Z7jrV6NSnlWTWIKxlJDAdX7bQjl-1" },
+            { brand: "Mercedes", model: "AMG G63", year: 2023, price: 48000000, description: "It has Engine Hand-built 4.0-liter V8 biturbo and a Horsepower of 577 hp", image_url: "https://cdn.motor1.com/images/mgl/ozYE4/s3/bulletproof-mercedes-amg-g63-by-inkas.jpg" },
+            { brand: "BMW", model: "M5 F90", year: 2023, price: 20000000, description: "The Competition package offers an upgraded 4.4L Twin-Turbo V8 (617 HP) and sport-tuned suspension.", image_url: "https://carimports.co.ke/thumb.php?img=v0lbu6TqBefz3rrIeSN5vSQXJAX1WsmbUSedFhxijKSu0x-gc1-7.jpg&w=2000" },
+            { brand: "Toyota", model: "Wish", year: 2022, price: 2000000, description: "a highly practical, low-maintenance seven-seater compact MPV (Multi-Purpose Vehicle) [3] that perfectly balances saloon-car drivability with spacious family versatility.", image_url: "https://blog.beforward.jp/wp-content/uploads/2020/06/2009_Toyota_Wish_03-1.jpg" },
+            { brand: "Toyota", model: "corolla cross hybrid", year: 2025, price: 7000000, description: "high-clearance subcompact crossover SUV that merges the reliability of the classic Corolla sedan with the commanding road presence of a modern utility vehicle.", image_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbSg_h_A3l2ke1pfFQAYCl-i4ho-oEcB-eKPNBhDxPwg&s=10" },
+            { brand: "Lexus", model: "LX 600", year: 2026, price: 80000, description: "The most powerful street-legal Ford ever.", image_url: "https://lacddam.lexusasia.com/lexus-v3-blueprint/models/suv/lx/my22/lx-600-fsport/lx600-fsport-overview-v2.jpg" },
+            { brand: "Toyota", model: "Noah  S-Z (90-Series)", year: 2026, price: 8500000, description: " It is available either with a 2.0-liter Dynamic Force petrol engine or a highly efficient 1.8-liter 5th-generation Hybrid system.", image_url: "https://carimports.co.ke/thumb.php?img=saLgvQ2TtjVIcBdOJwnPwuZN4gjPb49rjCToMTiKXR9Mgn.jpg&w=2000" },
+            { brand: "Toyota", model: "Passo Moda", year: 2020, price: 2000000, description: "The Toyota Passo Moda is a highly fuel-efficient, budget-friendly compact hatchback featuring a retro-styled exterior design, making it ideal for navigating tight urban traffic.", image_url: "https://dealer.co.ke/wp-content/uploads/2025/07/4-40.jpg" },
+            { brand: "Suzuki", model: "S-Presso", year: 2021, price: 1800000, description: "An unapologetic, track-focused hypercar with a screaming V12.", image_url: "https://visor.ph/wp-content/uploads/2022/07/suzuki-s-presso-special-edition-white-main1.jpg" },
+            { brand: "Suzuki", model: "jimny", year: 2023, price: 5200000, description: "The Suzuki Jimny is a compact, retro-boxy 4x4 that combines legendary off-road capability with nimble city driving.", image_url: "https://cdn.motor1.com/images/mgl/YAgGer/s1/suzuki-jimny-horizon-2024.jpg" },
+            { brand: "Mitsubishi", model: "XForce Premium Trim (GT / Hybrid)", year: 2025, price: 5800000, description: " Standard Active Yaw Control (AYC), and a driver-centric cockpit with a Yamaha premium audio system.", image_url: "https://i.ytimg.com/vi/-LwyvBZDnVk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAm9HikZVL5TeSC-QKt33oZzfK55Q" },
+            { brand: "Mitsubishi", model: "Xpander ", year: 2025, price: 4000000, description: "Engine: 1.5L 4-cylinder petrol engine (producing approx. 103-104 HP). Seating: 3-row, 7-seater. It features an 8-inch or 10-inch touchscreen, LCD digital meter, Active Yaw Control (AYC), and a push-button start", image_url: "https://newautofzco.com/wp-content/uploads/2024/10/Mitsubishi-Xpander-Cross-Premium-XPANDER-CR-25-White-Black-2025-01-876x535.jpg" },
+            { brand: "Toyota", model: "sequoia capstone 4wd", year: 2026, price: 4000000, description: "A modern classic boasting one of the greatest V10 soundtracks ever created.", image_url: "https://autogiz.com/product_images/webp/2026-Toyota-Sequoia-Capstone-4WD.webp" },
+            { brand: "Audi", model: "V6", year: 2026, price: 15000000, description: "The Audi A6 is a premium executive car produced by the German automaker Audi", image_url: "https://www.bestcarsforsaleinkenya.com/wp-content/uploads/2024/02/unnamed-8.webp" },
+            { brand: "Cruiser ", model: "Prado (J250 series)", year: 2022, price: 15000000, description: "It has a stunning retro design and it is Retaining incredible off-road geometry and towing prowess, it brings premium comfort and high-tech safety to Kenya's roads and terrain.", image_url: "https://carsforsale.co.ke/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-29-at-09.30.21.jpeg" },
+            { brand: "Nissan", model: "March", year: 2021, price: 1800000, description: "A retro-modern masterpiece blending classic lines with modern performance.", image_url: "https://www.bestcarsforsaleinkenya.com/wp-content/uploads/2024/03/1-71.webp" },
+            { brand: "Lexus", model: "700h", year: 2023, price: 100000000, description: "The Lexus LX 700h is a flagship full-size luxury hybrid SUV that pairs a 3.4L twin-turbo V6 engine with an electric motor to generate a combined 457 horsepower and 583 lb-ft of torque. Built on the Land Cruiser platform, it features a 10-speed automatic transmission and advanced off-road technology.", image_url: "https://i.ytimg.com/vi/Rjpnm0lSTXg/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBrc7ZmV1Sb0RdBOS-yJkw2tkzl3A" },
+            { brand: "Nissan", model: "Navara", year: 2022, price: 3849000, description: "The all-new Navara includes something Nissan calls V-Motion identity, redesigned wheels and increased bed height, and new LED headlamps and foglamps.", image_url: "https://theknowledgewarehouseke.com/wp-content/uploads/2022/01/navara.jpg" },
+            { brand: "Toyota", model: "Sienta", year: 2022, price: 1000000, description: "An exoskeleton of pure speed, offering zero driver distractions.", image_url: "https://africars.tz/assets/img/vehicle-photos/sienta2.jpg" },
+            { brand: "Toyota", model: "Land Cruiser V8 (the current 300 Series)", year: 2023, price: 30500000, description: "the legendary Toyota Land Cruiser 300 Series. While earlier iterations (like the 200 Series) were renowned for their naturally aspirated V8 engines.", image_url: "https://i.ytimg.com/vi/reKCLvkUnM4/sddefault.jpg" },
+            { brand: "Porsche", model: "Cayenne Turbo", year: 2023, price: 30000000, description: " A track-tuned luxury SUV delivering over 540 horsepower that can comfortably tackle both highway speed runs and rough dirt roads.", image_url: "https://larte-design.com/storage/app/media/reviews/customer-reviews/porsche/cayenne/gary-uk/banner/cayenne-turbo-upgrade-review-england.webp" },
+            { brand: "Spyker", model: "C8 Preliator", year: 2019, price: 354000, description: "Aviation-inspired luxury with an aviation-grade manual shifter mechanism.", image_url: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=800" },
+            { brand: "BMW", model: "M3 (G80)", year: 2023, price: 20000000, description: "It has an Engine of 3.0L Twin-Turbo Inline-6 and a 510 Hoserpower", image_url: "https://topcar.co.ke/wp-content/uploads/2025/03/00af40a76a154ea6b550b0ab20a5fedf.jpg" },
+            { brand: "Jeep", model: "Grand Cherokee Trackhawk", year: 2021, price: 23000000, description: "Lightweight, race-bred carbon chassis powered by a tuned GT-R heart.", image_url: "https://static0.topspeedimages.com/wordpress/wp-content/uploads/2022/10/1150-HP-Jeep-Grand-Cherokee-Trackhawk.jpg" },
+            { brand: "Hyundai", model: "tucson(NX4 Parametric Design)", year: 2025, price: 8000000, description: " is a versatile and stylish compact SUV featuring a bold exterior refresh, upgraded cabin technology, and multiple powertrain options", image_url: "https://i.gaw.to/content/photos/59/87/598700-un-premier-coup-d-oeil-au-hyundai-tucson-2025.jpg" },
+            { brand: "Nissan", model: "GT-R (R35)", year: 2023, price: 40000000, description: "a highly sought-after, exotic JDM (Japanese Domestic Market) vehicle imported directly from Japan. It offers brutal, track-ready acceleration and handles well on Kenyan highways.", image_url: "https://dealer.co.ke/wp-content/uploads/2025/06/0704058A30250428W00104.jpg" }
+    ];    
+               let allCars = [];
+
+async function fetchCars() {
+    try {
+        const response = await fetch(`${API_BASE}/cars`);
+        if (response.ok) {
+            const fetchedCars = await response.json();
+            allCars = fetchedCars.length > 0 ? fetchedCars : placeholders;
+        } else {
+            allCars = placeholders;
+        }
+    } catch (err) {
+        console.error("Backend unreachable, using placeholders:", err);
+        allCars = placeholders;
+    }
+
+    renderShowroom(allCars);
+    renderCarousel(allCars);
+    renderHomeContent(allCars);
+}
+        // Page Navigation Logic
+        function showPage(pageId) {
+            const home = document.getElementById('home-page');
+            const showroom = document.getElementById('showroom-page');
+            const navHome = document.getElementById('nav-home');
+            const navShowroom = document.getElementById('nav-showroom');
+
+            if (pageId === 'home') {
+                home.style.display = 'block';
+                showroom.style.display = 'none';
+                navHome.classList.add('active');
+                navShowroom.classList.remove('active');
+            } else {
+                home.style.display = 'none';
+                showroom.style.display = 'block';
+                navHome.classList.remove('active');
+                navShowroom.classList.add('active');
+            }
+        }
+
+        function renderShowroom(displayCars) {
+            const container = document.getElementById('car-container');
+            container.innerHTML = '';
+            displayCars.forEach(car => {
+                container.innerHTML += `
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card h-100">
+                            <img src="${car.image_url}" class="card-img-top" alt="${car.brand}">
+                            <div class="card-body">
+                                <h5 class="card-title">${car.brand} ${car.model}</h5>
+                                <p class="card-text small mb-2">${car.description || 'Exclusive luxury vehicle offering superior performance and style.'}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-muted small">${car.year}</span>
+                                    <h6 class="text-warning fw-bold mb-0">${formatPrice(car.price)}</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderHomeContent(displayCars) {
+            const homeGrid = document.getElementById('home-product-grid');
+            const homeCarouselContent = document.getElementById('home-carousel-content');
+            const homeCarouselIndicators = document.getElementById('home-carousel-indicators');
+            
+            homeGrid.innerHTML = '';
+            homeCarouselContent.innerHTML = '';
+            homeCarouselIndicators.innerHTML = '';
+
+            displayCars.forEach((car, index) => {
+                // 1. Populate Home Carousel
+                const activeClass = index === 0 ? 'active' : '';
+                homeCarouselIndicators.innerHTML += `
+                    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="${index}" class="${activeClass}"></button>
+                `;
+                homeCarouselContent.innerHTML += `
+                    <div class="carousel-item ${activeClass}">
+                        <img src="${car.image_url}" class="d-block w-100" alt="${car.brand}">
+                        <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+                            <h2 class="fw-bold">${car.brand} ${car.model}</h2>
+                            <p class="fs-5">${car.year} | ${formatPrice(car.price)}</p>
+                        </div>
+                    </div>
+                `;
+
+                // 2. Populate Home Modern E-commerce Cards
+                homeGrid.innerHTML += `
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="home-product-card">
+                            <img src="${car.image_url}" class="card-img-top" style="height: 180px;" alt="${car.brand}">
+                            <div class="card-body d-flex flex-column">
+                                <p class="text-uppercase text-muted fw-bold mb-1" style="font-size: 0.7rem; letter-spacing: 1px;">
+                                    ${car.brand} Premium
+                                </p>
+                                <h5 class="card-title mb-3">${car.brand} ${car.model} (${car.year})</h5>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="fw-bold fs-5 text-dark">${formatPrice(car.price)}</span>
+                                    </div>
+                                    <button class="btn btn-buy w-100 rounded-pill">📞  0141540047</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderCarousel(displayCars) {
+                const carouselContent = document.getElementById('carousel-content');
+                const carouselIndicators = document.getElementById('carousel-indicators');
+
+                carouselIndicators.innerHTML = '';
+                
+                // 1. Reset Carousel with the Hero/Welcome slide
+                carouselIndicators.innerHTML = `<button type="button" data-bs-target="#carCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>`;
+                carouselContent.innerHTML = `
+                    <div class="carousel-item active hero-section text-center">
+                        <h1 class="display-4 fw-bold mt-5">Elite Performance. Local Access.</h1>
+                        <p class="lead">The ultimate destination for premium automotive trading.</p>
+                    </div>
+                `;
+
+                displayCars.forEach((car, index) => {
+                    const slideIndex = index + 1;
+
+                    // 2. Add Indicator for each car
+                    carouselIndicators.innerHTML += `
+                        <button type="button" data-bs-target="#carCarousel" data-bs-slide-to="${slideIndex}"></button>
+                    `;
+
+                    // 3. Add sliding photo to Carousel
+                    carouselContent.innerHTML += `
+                        <div class="carousel-item">
+                            <img src="${car.image_url}" class="d-block w-100" alt="${car.brand}">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded p-3">
+                                <h3>${car.brand} ${car.model}</h3>
+                                <p>${car.year} - ${formatPrice(car.price)}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+
+        // Live Search Functionality
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = allCars.filter(car => 
+                car.brand.toLowerCase().includes(term) || 
+                car.model.toLowerCase().includes(term) || 
+                car.year.toString().includes(term)
+            );
+            renderShowroom(filtered);
+        });
+
+        // User Registration
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value;
+            const payload = {
+                username: username,
+                phone_number: document.getElementById('reg-phone').value,
+                email: document.getElementById('reg-email').value,
+                password: document.getElementById('reg-password').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+                    modal.hide();
+                    document.getElementById('auth-status').innerHTML = `
+                        <span class="badge bg-warning text-dark p-2 me-2">Welcome, ${username}!</span>
+                        <button class="btn btn-sm btn-outline-danger" onclick="logout()">Logout</button>
+                    `;
+                    // Store current user session
+                    localStorage.setItem('loggedInUsername', username);
+                    localStorage.setItem('loggedInPhoneNumber', payload.phone_number);
+                    localStorage.setItem('loggedInEmail', payload.email);
+
+                    // Save to Mock Database for 322.html (Persists locally)
+                    const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                    users.push({ username, phone_number: payload.phone_number, email: payload.email });
+                    localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+                } else {
+                    const error = await response.json();
+                    alert(error.detail || "Registration failed");
+                }
+            } catch (err) {
+                alert("Connection failed. Make sure your server is running.");
+            }
+        });
+
+        // User Login
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const payload = {
+                username: username,
+                password: document.getElementById('login-password').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+                if (response.ok) {
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                    modal.hide();
+                    document.getElementById('auth-status').innerHTML = `
+                        <span class="badge bg-warning text-dark p-2 me-2">Welcome back, ${username}!</span>
+                        <button class="btn btn-sm btn-outline-danger" onclick="logout()">Logout</button>
+                    `;
+                    // Store user details in localStorage upon successful login
+                    // Note: Your current login API doesn't return phone/email, so these might be 'N/A' or empty.
+                    localStorage.setItem('loggedInUsername', username);
+                    localStorage.setItem('loggedInPhoneNumber', 'N/A'); // Placeholder if not returned by login API
+                    localStorage.setItem('loggedInEmail', 'N/A'); // Placeholder if not returned by login API
+                } else {
+                    const error = await response.json();
+                    alert(error.detail || "Invalid credentials");
+                }
+            } catch (err) {
+                alert("Connection failed. Make sure your server is running.");
+            }
+        });
+
+        function logout() {
+            document.getElementById('auth-status').innerHTML = `
+                <button class="btn btn-outline-warning me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Sign In</button>
+                <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#registerModal">Sign Up</button>
+            `;
+            // Clear user details from localStorage on logout
+            localStorage.removeItem('loggedInUsername');
+            localStorage.removeItem('loggedInPhoneNumber');
+            localStorage.removeItem('loggedInEmail');
+        }
+
+        // Initial load
+        fetchCars();
+    </script>
+</body>
+    <!-- Bootstrap Core Bundle Execution CDNs -->
+    <script src="https://jsdelivr.net"></script>
+
+    <!-- JavaScript Connection Handlers -->
+    <script>
+        const API_URL = 'http://127.0.0.1:5000';
+
+        // 1. SIGN UP PROCESSING 
+        async function handleRegistration(event) {
+            event.preventDefault();
+
+            // Matches your actual HTML form input IDs exactly
+        const fullName = document.getElementById('regName')?.value || document.getElementById('reg-username')?.value;
+        const phone = document.getElementById('regPhone')?.value || document.getElementById('reg-phone')?.value;
+        const email = document.getElementById('regEmail')?.value || document.getElementById('reg-email')?.value;
+        const password = document.getElementById('regPassword')?.value || document.getElementById('reg-password')?.value;
+
+
+                    try {
+            const response = await fetch(`${API_URL}/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fullName, email, phone, password })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert(result.message || "User registered successfully!");
+                location.reload();
+            } else {
+                alert("Registration failed: " + (result.error || "Unknown error"));
+            }
+        } catch (error) {
+            alert("Connection failed. Make sure your Python app.py server is running on port 5000.");
+        }
+    }
+
+        // 2. SIGN IN PROCESSING
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const email    = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    alert(result.message);
+                    localStorage.setItem('currentUser', JSON.stringify(result.user));
+                    location.reload();
+                } else {
+                    alert("Login failed: " + result.message);
+                }
+            } catch (error) {
+                alert("Connection failed. Make sure your Python app.py server is running on port 5000.");
+            }
+        }
+
+        // 3. ATTACH THE EVENT LISTENERS
+        document.addEventListener("DOMContentLoaded", () => {
+            const signupForm = document.getElementById("signup-form");
+            const loginForm  = document.getElementById("login-form");
+
+            if (signupForm) signupForm.addEventListener("submit", handleRegistration);
+            if (loginForm)  loginForm.addEventListener("submit", handleLogin);
+        });
+    </script>
+
+</html>
